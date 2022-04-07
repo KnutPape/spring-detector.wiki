@@ -4,7 +4,7 @@ The tools will use the local version of the vulnerability spec if a file named v
 
 The json File should follow this format:
 
-`
+
     {
     "Vulnerabilities": [
       {
@@ -34,20 +34,22 @@ The json File should follow this format:
              {"file":"spring-webflux", "version": "5.0.10", "sha256": "158e630d388d311c98d3e37dbb09cebbc0edeb9367a95cca8067d65d4c9851ac"}
          ]
        }
-   ]
+     ]
     }
-`
+
 - One file can include descriptions for more than one vulnerability.
 - The first 3 sections (name, description, remediation) are text fields describing the vulnerability.
 
 A vulnerability needs to identify files which are vulnerable. 
-This means searching for a file name and rating a specific version as save / vulnerable.
-There are different option and you can combine all of them:
+This means searching for a file and rating a specific version as save / vulnerable.
+There are different options for search and you can combine all of them:
 - You can search / compare files by hash-value
--- fingerprints list hash-values of vulnerable files
--- remediations lists fingerprints of known save files
-- you can identify files by there name and version
+-- the section fingerprints is a list of hash-values of vulnerable files
+-- the section remediations lists fingerprints of known save files
 - jar-specific: you can read filename and version from a Manifest inside the jar file. For this you can specify search patterns in the manifestEntries section to identify vulnerable files.
+- finally you can identify files by there name and version
+-- the file names from the fingerprint section are used for searching files by name
+-- if possible the version is extracted from the filename
 - remediationVersion: This section is a ; sepearated list of versions which are safe. If there are different development branches you can specify ranges of save versions. Examle: 2.3.1..2.99.99;3.1.56
 -- all other versions of files we have found by name / manifest entry are rated as vulnerable.
 
